@@ -1,4 +1,5 @@
 mod cpu;
+mod disk;
 mod display;
 mod memory;
 mod reader;
@@ -26,11 +27,14 @@ fn run() -> Result<(), String> {
     thread::sleep(CPU_INTERVAL);
     let later = read_cpu()?;
 
+    let disk = read_disk()?;
+
     println!("{}", display::format_memory(&memory));
     println!(
         "{}",
         display::format_cpu(later.used_percentage_since(&earlier))
     );
+    println!("{}", display::format_disk(&disk));
     Ok(())
 }
 
@@ -47,4 +51,8 @@ fn read_cpu() -> Result<cpu::CpuTimes, String> {
         reader::read_stat().map_err(|error| format!("could not read CPU information: {error}"))?;
 
     cpu::parse(&text).ok_or_else(|| "CPU information was not in the expected format".to_string())
+}
+
+fn read_disk() -> Result<disk::Disk, String> {
+    reader::read_disk().map_err(|error| format!("could not read disk information: {error}"))
 }
