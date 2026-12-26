@@ -1,6 +1,5 @@
 //! Formats readings for the terminal.
 
-use crate::cpu::CpuTimes;
 use crate::memory::Memory;
 
 const KB_PER_GIB: f64 = 1024.0 * 1024.0;
@@ -19,8 +18,8 @@ fn to_gib(kb: u64) -> f64 {
 }
 
 /// Describes cpu time in one line.
-pub fn format_cpu_time(cpu: &CpuTimes) -> String {
-    format!("CPU time: {} idle of {} total", cpu.idle, cpu.total)
+pub fn format_cpu(percent: f64) -> String {
+    format!("CPU: {percent:.1}% used")
 }
 
 #[cfg(test)]
@@ -41,15 +40,7 @@ mod tests {
     }
 
     #[test]
-    fn formats_cpu_time() {
-        let cpu = CpuTimes {
-            idle: 10000,
-            total: 100_000,
-        };
-
-        assert_eq!(
-            format_cpu_time(&cpu),
-            "CPU time: 10000 idle of 100000 total"
-        )
+    fn formats_cpu() {
+        assert_eq!(format_cpu(25.0), "CPU: 25.0% used")
     }
 }

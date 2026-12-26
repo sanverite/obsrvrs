@@ -4,6 +4,10 @@ mod memory;
 mod reader;
 
 use std::process::ExitCode;
+use std::thread;
+use std::time::Duration;
+
+const CPU_INTERVAL: Duration = Duration::from_secs(1);
 
 fn main() -> ExitCode {
     match run() {
@@ -16,15 +20,31 @@ fn main() -> ExitCode {
 }
 
 fn run() -> Result<(), String> {
-    let text = reader::read_meminfo()
-        .map_err(|error| format!("could not read memory information: {error}"))?;
-    let memory = memory::parse(&text).ok_or("memory information was not in the expected format")?;
+    let memory = read_memory()?;
 
-    let text =
-        reader::read_stat().map_err(|error| format!("could not read CPU information: {error}"))?;
-    let cpu = cpu::parse(&text).ok_or("CPU information was not in the expected format")?;
+    let earlier = read_cpu()?;
+    thread::sleep(CPU_INTERVAL);
+    let later = read_cpu()?;
 
     println!("{}", display::format_memory(&memory));
-    println!("{}", display::format_cpu_time(&cpu));
+    println!(
+        "{}",
+        display::format_cpu(later.used_percentage_since(&earlier))
+    );
     Ok(())
+}
+
+fn read_memory() -> Result<memory::Memory, String> {
+    let text = reader::read_meminfo()
+        .map_err(|error| format!("could not read memory information: {error}"))?;
+
+    memory::parse(&text)
+        .ok_or_else(|| "memory information was not in the expected format".to_string())
+}
+
+fn read_cpu() -> Result<cpu::CpuTimes, String> {
+    let text =
+        reader::read_stat().map_err(|error| format!("could not read CPU information: {error}"))?;
+
+    cpu::parse(&text).ok_or_else(|| "CPU information was not in the expected format".to_string())
 }
