@@ -40,7 +40,6 @@ fn find_value(text: &str, label: &str) -> Option<u64> {
             return rest.split_whitespace().next()?.parse().ok();
         }
     }
-
     None
 }
 
