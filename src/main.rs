@@ -1,3 +1,4 @@
+mod display;
 mod memory;
 mod reader;
 
@@ -17,7 +18,6 @@ fn main() -> ExitCode {
         return ExitCode::FAILURE;
     };
 
-    println!("Total: {} kB", memory.total_kb);
-    println!("Available: {} kB", memory.available_kb);
+    println!("{}", display::format_memory(&memory));
     ExitCode::SUCCESS
 }
