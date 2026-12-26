@@ -1,16 +1,23 @@
+mod memory;
 mod reader;
 
 use std::process::ExitCode;
 
 fn main() -> ExitCode {
-    match reader::read_meminfo() {
-        Ok(text) => {
-            print!("{text}");
-            ExitCode::SUCCESS
-        }
+    let text = match reader::read_meminfo() {
+        Ok(text) => text,
         Err(error) => {
             eprintln!("obsrvrs: could not read memory information: {error}");
-            ExitCode::FAILURE
+            return ExitCode::FAILURE;
         }
-    }
+    };
+
+    let Some(memory) = memory::parse(&text) else {
+        eprintln!("obsrvrs: memory information was not in the expected format");
+        return ExitCode::FAILURE;
+    };
+
+    println!("Total: {} kB", memory.total_kb);
+    println!("Available: {} kB", memory.available_kb);
+    ExitCode::SUCCESS
 }
