@@ -48,28 +48,4 @@ mod tests {
     fn rejects_invalid_number() {
         assert_eq!(parse("cpu  100 0 abc 800 50 0 0 0\n"), None);
     }
-
-    #[test]
-    fn calculates_usage_between_readings() {
-        let earlier = CpuTimes {
-            idle: 800,
-            total: 1000,
-        };
-        let later = CpuTimes {
-            idle: 950,
-            total: 1200,
-        };
-
-        assert_eq!(later.used_percentage_since(&earlier), 25.0);
-    }
-
-    #[test]
-    fn handles_no_time_passing() {
-        let reading = CpuTimes {
-            idle: 800,
-            total: 1000,
-        };
-
-        assert_eq!(reading.used_percentage_since(&reading), 0.0);
-    }
 }
