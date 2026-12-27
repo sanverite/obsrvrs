@@ -1,8 +1,9 @@
 mod cpu;
-mod disk;
 mod display;
 mod memory;
 mod reader;
+
+use obsrvrs_shared::{CpuTimes, Disk, Memory};
 
 use std::process::ExitCode;
 use std::thread;
@@ -38,7 +39,7 @@ fn run() -> Result<(), String> {
     Ok(())
 }
 
-fn read_memory() -> Result<memory::Memory, String> {
+fn read_memory() -> Result<Memory, String> {
     let text = reader::read_meminfo()
         .map_err(|error| format!("could not read memory information: {error}"))?;
 
@@ -46,13 +47,13 @@ fn read_memory() -> Result<memory::Memory, String> {
         .ok_or_else(|| "memory information was not in the expected format".to_string())
 }
 
-fn read_cpu() -> Result<cpu::CpuTimes, String> {
+fn read_cpu() -> Result<CpuTimes, String> {
     let text =
         reader::read_stat().map_err(|error| format!("could not read CPU information: {error}"))?;
 
     cpu::parse(&text).ok_or_else(|| "CPU information was not in the expected format".to_string())
 }
 
-fn read_disk() -> Result<disk::Disk, String> {
+fn read_disk() -> Result<Disk, String> {
     reader::read_disk().map_err(|error| format!("could not read disk information: {error}"))
 }

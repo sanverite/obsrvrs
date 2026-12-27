@@ -1,6 +1,6 @@
 //! Reads raw system information from Linux.
 
-use crate::disk::Disk;
+use obsrvrs_shared::Disk;
 use rustix::fs::statvfs;
 use std::fs;
 use std::io;

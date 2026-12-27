@@ -34,8 +34,13 @@ checksum = "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
 name = "obsrvrs-agent"
 version = "0.1.0"
 dependencies = [
+ "obsrvrs-shared",
  "rustix",
 ]
+
+[[package]]
+name = "obsrvrs-shared"
+version = "0.1.0"
 
 [[package]]
 name = "rustix"

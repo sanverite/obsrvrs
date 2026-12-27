@@ -1,7 +1,6 @@
 //! Formats readings for the terminal.
 
-use crate::disk::Disk;
-use crate::memory::Memory;
+use obsrvrs_shared::{Disk, Memory};
 
 const KB_PER_GIB: f64 = 1024.0 * 1024.0;
 

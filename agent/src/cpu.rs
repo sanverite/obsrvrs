@@ -1,29 +1,10 @@
 //! Turns raw CPU information into numbers.
 
+use obsrvrs_shared::CpuTimes;
+
 const FIELD_COUNT: usize = 8;
 const IDLE: usize = 3;
 const IOWAIT: usize = 4;
-
-/// CPU time counted since the machine started.
-#[derive(Debug, PartialEq)]
-pub struct CpuTimes {
-    pub idle: u64,
-    pub total: u64,
-}
-
-impl CpuTimes {
-    /// Returns CPU usage since an earlier reading, as a percentage.
-    pub fn used_percentage_since(&self, earlier: &CpuTimes) -> f64 {
-        let total = self.total.saturating_sub(earlier.total);
-        if total == 0 {
-            return 0.0;
-        }
-
-        let idle = self.idle.saturating_sub(earlier.idle);
-        let used = total.saturating_sub(idle);
-        used as f64 / total as f64 * 100.0
-    }
-}
 
 /// Returns `None` if the CPU line is missing or isn't valid.
 pub fn parse(text: &str) -> Option<CpuTimes> {
