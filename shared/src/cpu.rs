@@ -1,7 +1,9 @@
 //! CPU times and calculations.
 
+use serde::{Deserialize, Serialize};
+
 /// CPU time counted since the machine started.
-#[derive(Debug, PartialEq)]
+#[derive(Debug, PartialEq, Serialize, Deserialize)]
 pub struct CpuTimes {
     pub idle: u64,
     pub total: u64,

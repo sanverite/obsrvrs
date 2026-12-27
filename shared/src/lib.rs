@@ -3,7 +3,9 @@
 mod cpu;
 mod disk;
 mod memory;
+mod report;
 
 pub use cpu::CpuTimes;
 pub use disk::Disk;
 pub use memory::Memory;
+pub use report::Report;

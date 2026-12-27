@@ -1,6 +1,9 @@
 //! Calculates disk usage.
 
+use serde::{Deserialize, Serialize};
+
 /// Disk space in kilobytes.
+#[derive(Debug, PartialEq, Serialize, Deserialize)]
 pub struct Disk {
     pub total_kb: u64,
     pub free_kb: u64,
